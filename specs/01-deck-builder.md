@@ -1,6 +1,6 @@
 # SPEC 01 — Deck builder
 
-> **Estado:** Borrador
+> **Estado:** Implementado
 > **Depende de:** ninguna
 > **Fecha:** 2026-12-23
 > **Objetivo:** Crear, editar y borrar decks en un deck builder visual que busca por nombre entre las cartas de Standard en inglés.
@@ -106,24 +106,24 @@ Así un deck guardado se muestra aunque el catálogo no exista o la carta haya r
 
 ## Criterios de aceptación
 
-- [ ] Sin decks, `/decks` muestra un estado vacío con el botón "Nuevo deck".
-- [ ] Un deck con nombre se puede guardar con cualquier número de cartas y sigue igual al recargar; sin nombre no se puede guardar.
-- [ ] Borrar un deck pide confirmación y lo quita de la lista.
-- [ ] Abrir un `deckId` inexistente muestra un mensaje y un enlace a `/decks`.
-- [ ] Salir del deck builder pide confirmación solo si hay cambios sin guardar.
-- [ ] No se pide nada a TCGdex hasta abrir el deck builder.
-- [ ] El catálogo se descarga en la primera apertura, con estado de carga, y no en las siguientes.
-- [ ] Si la descarga falla hay un botón "Reintentar", y un fallo al actualizar conserva el catálogo anterior.
-- [ ] Buscar `poke ball` encuentra las cartas con `Poké Ball` en el nombre; con menos de 2 caracteres no hay resultados.
-- [ ] Con más de 60 coincidencias se muestran 60 y el texto "Escribe más letras para afinar la búsqueda".
-- [ ] Cada resultado muestra el nombre del set y el número.
-- [ ] Añadir una carta aumenta su cantidad y el contador `N/60`; quitar la última copia la elimina del deck.
-- [ ] El deck agrupa las cartas en Pokémon, Trainer y Energy, con el total de cada grupo.
-- [ ] Por debajo de 1024 px se alterna entre "Deck" y "Buscar"; desde 1024 px se ven ambas.
-- [ ] Una carta sin imagen disponible muestra un recuadro con nombre, set y número.
-- [ ] Con `pnpm preview`, buscar cartas no añade nada a `card-thumbnails`.
-- [ ] Con `pnpm preview` y sin conexión, un deck ya visto muestra sus miniaturas y la búsqueda funciona.
-- [ ] `pnpm check` pasa.
+- [x] Sin decks, `/decks` muestra un estado vacío con el botón "Nuevo deck".
+- [x] Un deck con nombre se puede guardar con cualquier número de cartas y sigue igual al recargar; sin nombre no se puede guardar.
+- [x] Borrar un deck pide confirmación y lo quita de la lista.
+- [x] Abrir un `deckId` inexistente muestra un mensaje y un enlace a `/decks`.
+- [x] Salir del deck builder pide confirmación solo si hay cambios sin guardar.
+- [x] No se pide nada a TCGdex hasta abrir el deck builder.
+- [x] El catálogo se descarga en la primera apertura, con estado de carga, y no en las siguientes.
+- [x] Si la descarga falla hay un botón "Reintentar", y un fallo al actualizar conserva el catálogo anterior.
+- [x] Buscar `poke ball` encuentra las cartas con `Poké Ball` en el nombre; con menos de 2 caracteres no hay resultados.
+- [x] Con más de 60 coincidencias se muestran 60 y el texto "Escribe más letras para afinar la búsqueda".
+- [x] Cada resultado muestra el nombre del set y el número.
+- [x] Añadir una carta aumenta su cantidad y el contador `N/60`; quitar la última copia la elimina del deck.
+- [x] El deck agrupa las cartas en Pokémon, Trainer y Energy, con el total de cada grupo.
+- [x] Por debajo de 1024 px se alterna entre "Deck" y "Buscar"; desde 1024 px se ven ambas.
+- [x] Una carta sin imagen disponible muestra un recuadro con nombre, set y número.
+- [x] Con `pnpm preview`, buscar cartas no añade nada a `card-thumbnails`.
+- [x] Con `pnpm preview` y sin conexión, un deck ya visto muestra sus miniaturas y la búsqueda funciona.
+- [x] `pnpm check` pasa.
 
 ## Decisiones
 
@@ -136,6 +136,7 @@ Así un deck guardado se muestra aunque el catálogo no exista o la carta haya r
 - **Sí:** catálogo y deck builder dentro de `features/decks`. Nadie más usa las cartas.
 - **No:** explorador de cartas independiente. Las cartas solo se ven dentro de un deck.
 - **Sí:** búsqueda solo por nombre por ahora.
+- **Sí:** en los resultados van primero los nombres que empiezan por lo escrito y después el resto, cada grupo en orden alfabético.
 - **Sí:** botón "Guardar" en vez de guardado automático.
 - **Sí:** cachear solo las miniaturas vistas en un deck, con una regla del service worker.
 - **No:** sincronizar la caché con código propio. Añade piezas para un beneficio pequeño; una carta añadida y descartada puede quedar en caché.
@@ -163,7 +164,7 @@ Lista sin compromiso: nada de esto se implementa en esta spec.
 - **Limpieza exacta de miniaturas:** borrar al momento las que ningún deck usa. Conviene si la caché ocupa demasiado.
 - **Guardar las miniaturas al pulsar "Guardar":** conviene si se nota que faltan imágenes sin conexión, porque ahora solo se guardan las ya vistas en el deck.
 - **"Mostrar más" resultados:** conviene si 60 se quedan cortos al buscar.
-- **Tipo de Trainer (`trainerType`):** para agrupar o filtrar por Supporter, Item, Tool y Stadium.
+- **Tipo de Trainer (**`trainerType`**):** para agrupar o filtrar por Supporter, Item, Tool y Stadium.
 
 **Aplazado durante la definición:**
 

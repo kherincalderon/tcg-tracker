@@ -1,6 +1,6 @@
 import { EmptyScreen } from '@/shared/ui/EmptyScreen'
 
-export function Backup() {
+export const Backup = () => {
   return (
     <EmptyScreen
       title="Respaldo"

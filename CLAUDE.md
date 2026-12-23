@@ -10,9 +10,9 @@ Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el códig
 
 ## Proyecto
 
-PTCG Tracker: diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG. Funciona sin conexión y guarda todo en el dispositivo, sin cuentas ni servidor. Es un proyecto de fans no oficial. `README.md` es la especificación del producto y de la arquitectura.
+PTCG Tracker: diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG. Funciona sin conexión y guarda todo en el dispositivo, sin cuentas ni servidor propio. La única dependencia de red es la API pública TCGdex, para las cartas y sus imágenes. Es un proyecto de fans no oficial. `README.md` es la especificación del producto y de la arquitectura.
 
-**Estado actual:** la base está montada (herramientas, navegación con cinco pestañas vacías y PWA). Todavía no hay lógica de negocio: cada funcionalidad del MVP se construye a partir de una spec.
+**Estado actual:** la base está montada (herramientas, navegación y PWA) y los decks funcionan según la spec 01. Las demás pestañas siguen vacías: cada funcionalidad del MVP se construye a partir de una spec.
 
 ## Flujo de trabajo con specs
 
@@ -48,17 +48,20 @@ pnpm preview      # sirve el build de producción; úsalo para probar el comport
 
 - Vite, React 19, TypeScript y React Compiler (mediante Babel en `vite.config.ts`).
 - Tailwind CSS 4, React Router 8 y vite-plugin-pwa (el usuario decide cuándo actualizar).
-- Zustand con `persist` (localStorage): instalado, todavía sin stores.
+- Zustand: con `persist` (localStorage) para los decks; el catálogo de cartas va en IndexedDB (`src/shared/lib/idb.ts`).
+- TCGdex (GraphQL) como origen de las cartas. Las marcas de regulación de Standard son constantes en `src/features/decks/utils/tcgdex.ts`.
 - Vitest con jsdom y Testing Library; Oxlint con reglas de tipos y Oxfmt.
 - Previsto: Cloudflare Pages para el alojamiento.
 
 TypeScript tiene activados `verbatimModuleSyntax` (usa `import type` para las importaciones que son solo de tipos), `erasableSyntaxOnly` (sin enums, namespaces ni propiedades declaradas en los parámetros del constructor) y `noUncheckedIndexedAccess`.
 
+Los componentes de React se escriben como arrow functions (`export const DeckList = () => { ... }`), no con `function`; lo vigila Oxlint.
+
 Los tests van junto al código (`*.test.ts(x)`). Vitest no usa globals: importa `describe`, `it` y `expect` desde `vitest`.
 
 ## Alcance del MVP
 
-- **Decks:** nombre y lista de cartas en texto plano.
+- **Decks:** nombre y lista estructurada de cartas, construida en un deck builder que busca por nombre entre las cartas de Standard en inglés.
 - **Partidas:** deck propio, deck rival, quién empezó, resultado y una nota; el torneo y la ronda son opcionales. El historial se puede editar, borrar y filtrar por deck.
 - **Estadísticas:** win rate global y por matchup, siempre acompañado del número de partidas.
 - **Calculadora:** probabilidad de mulligan, de empezar con una carta concreta y de tener al menos una copia en los prize cards.

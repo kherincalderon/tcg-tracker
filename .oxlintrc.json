@@ -18,6 +18,10 @@
       }
     ],
     "react/react-in-jsx-scope": "off",
+    "react/function-component-definition": [
+      "error",
+      { "namedComponents": "arrow-function", "unnamedComponents": "arrow-function" }
+    ],
     "typescript/no-floating-promises": "error",
     "typescript/consistent-type-imports": "error",
     "import/no-cycle": "error",

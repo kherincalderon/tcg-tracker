@@ -37,6 +37,21 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
         navigateFallback: 'index.html',
+        // Controla la página desde la primera visita, para guardar ya las miniaturas vistas.
+        // Las versiones nuevas siguen esperando a que el usuario pulse "Actualizar".
+        clientsClaim: true,
+        runtimeCaching: [
+          {
+            // Solo las miniaturas vistas en un deck llevan `?deck`; las del buscador no se guardan.
+            urlPattern: ({ url }) =>
+              url.origin === 'https://assets.tcgdex.net' && url.search === '?deck',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'card-thumbnails',
+              expiration: { maxEntries: 500 },
+            },
+          },
+        ],
       },
     }),
   ],
