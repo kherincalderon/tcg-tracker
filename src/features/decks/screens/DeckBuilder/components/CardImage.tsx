@@ -26,6 +26,8 @@ export const CardImage = ({ card, inDeck = false }: CardImageProps) => {
       src={`${card.image}/low.webp${inDeck ? '?deck' : ''}`}
       alt={`${card.name}, ${card.setName} ${card.number}`}
       loading="lazy"
+      // Con CORS la caché guarda la respuesta real; una opaca no se guardaría con `CacheFirst`.
+      crossOrigin="anonymous"
       onError={() => setHasFailed(true)}
       className="aspect-[63/88] w-full rounded-md"
     />

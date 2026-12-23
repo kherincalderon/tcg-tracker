@@ -2,13 +2,13 @@
 
 Diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG.
 
-Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes. Funciona sin conexión y guarda los datos en tu dispositivo: no necesita cuenta ni servidor.
+Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes. Funciona sin conexión y guarda los datos en tu dispositivo: no necesita cuenta ni servidor propio. Solo necesita red para descargar las cartas y sus imágenes desde [TCGdex](https://tcgdex.dev).
 
 > Estado: MVP en desarrollo.
 
 ## Funcionalidades del MVP
 
-- **Decks:** guarda el nombre y la lista en texto.
+- **Decks:** crea, edita y borra decks en un deck builder visual que busca por nombre entre las cartas de Standard en inglés. Muestra las cartas agrupadas en Pokémon, Trainer y Energy.
 - **Partidas:** registra tu deck, el deck rival, quién empezó, el resultado y una nota. El torneo y la ronda son opcionales.
 - **Historial:** consulta, edita, borra y filtra partidas por deck.
 - **Estadísticas:** win rate general y por matchup, siempre con el número de partidas.
@@ -22,6 +22,8 @@ Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes.
 - Tailwind CSS
 - React Router
 - Zustand con `persist` (localStorage)
+- IndexedDB para el catálogo de cartas
+- [TCGdex](https://tcgdex.dev) como origen de las cartas
 - vite-plugin-pwa
 - Vitest
 - Oxlint
@@ -61,7 +63,7 @@ src/
 └── shared/                 # Reutilizable, sin reglas de negocio
     ├── ui/
     ├── hooks/
-    ├── lib/                # Storage
+    ├── lib/                # Almacenamiento (IndexedDB)
     └── utils/              # Fechas, porcentajes
 
 specs/                      # Una spec por funcionalidad
@@ -106,6 +108,14 @@ pnpm preview
 ## Tus datos
 
 Todo se guarda en el navegador. Si borras sus datos o cambias de dispositivo, pierdes la información, así que exporta un respaldo con frecuencia.
+
+| Dato                  | Dónde        | Sin conexión                                   |
+| --------------------- | ------------ | ---------------------------------------------- |
+| Decks                 | localStorage | Siempre disponibles.                           |
+| Catálogo de cartas    | IndexedDB    | Disponible tras abrir una vez el deck builder. |
+| Miniaturas de un deck | Cache API    | Las que ya has visto en la vista del deck.     |
+
+El catálogo se actualiza a mano con el botón "Actualizar catálogo". Cuando rota Standard hay que publicar una versión nueva de la app, porque las marcas de regulación están en el código.
 
 ## Ideas para después
 
