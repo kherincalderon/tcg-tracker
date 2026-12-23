@@ -1,57 +1,62 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el código de este repositorio.
 
-## Project
+## Idioma
 
-PTCG Tracker: a match journal and probability calculator for Pokémon TCG players. It works offline and stores everything on the device, with no accounts or server. It is an unofficial fan project. `README.md` (in Spanish) is the product and architecture spec.
+- Responde siempre en español.
+- Escribe siempre en español toda la documentación (README, archivos Markdown, guías y comentarios de documentación).
 
-**Current state:** `src/` is still the untouched Vite + React + TS template. The MVP, structure and much of the stack below are planned, not built.
+## Proyecto
 
-## Commands
+PTCG Tracker: diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG. Funciona sin conexión y guarda todo en el dispositivo, sin cuentas ni servidor. Es un proyecto de fans no oficial. `README.md` es la especificación del producto y de la arquitectura.
 
-Use pnpm.
+**Estado actual:** `src/` sigue siendo la plantilla de Vite + React + TS sin modificar. El MVP, la estructura y gran parte del stack descrito abajo están planificados, no construidos.
+
+## Comandos
+
+Usa pnpm.
 
 ```bash
 pnpm install
 pnpm dev
-pnpm build      # tsc -b (type check) then vite build
+pnpm build      # tsc -b (comprobación de tipos) y después vite build
 pnpm lint       # oxlint
-pnpm preview    # serve the production build; use it to test offline/PWA behavior
+pnpm preview    # sirve el build de producción; úsalo para probar el comportamiento offline/PWA
 ```
 
-There is no test runner or `test` script yet. Vitest is the planned one.
+Todavía no hay ejecutor de tests ni script `test`. El previsto es Vitest.
 
 ## Stack
 
-- Installed: Vite, React 19, TypeScript, React Compiler (through Babel in `vite.config.ts`), Oxlint.
-- Planned, not yet installed: Tailwind CSS, React Router, Zustand with `persist` (localStorage), vite-plugin-pwa, Vitest, Cloudflare Pages for hosting.
+- Instalado: Vite, React 19, TypeScript, React Compiler (mediante Babel en `vite.config.ts`), Oxlint.
+- Previsto, aún sin instalar: Tailwind CSS, React Router, Zustand con `persist` (localStorage), vite-plugin-pwa, Vitest y Cloudflare Pages para el alojamiento.
 
-TypeScript has `verbatimModuleSyntax` (use `import type` for type-only imports) and `erasableSyntaxOnly` (no enums, namespaces or constructor parameter properties).
+TypeScript tiene activados `verbatimModuleSyntax` (usa `import type` para las importaciones que son solo de tipos) y `erasableSyntaxOnly` (sin enums, namespaces ni propiedades declaradas en los parámetros del constructor).
 
-## MVP scope
+## Alcance del MVP
 
-- **Decks:** name and decklist as plain text.
-- **Matches:** own deck, opponent deck, who went first, result and a note; tournament and round are optional. History can be edited, deleted and filtered by deck.
-- **Stats:** overall and per-matchup win rate, always shown with the number of matches.
-- **Calculator:** odds of a mulligan, of opening with a given card, and of having at least one copy prized.
-- **Backup:** export and import all data as JSON.
+- **Mazos:** nombre y lista de cartas en texto plano.
+- **Partidas:** mazo propio, mazo rival, quién empezó, resultado y una nota; el torneo y la ronda son opcionales. El historial se puede editar, borrar y filtrar por mazo.
+- **Estadísticas:** porcentaje de victorias global y por enfrentamiento, siempre acompañado del número de partidas.
+- **Calculadora:** probabilidad de mulligan, de empezar con una carta concreta y de tener al menos una copia en los premios.
+- **Copia de seguridad:** exportar e importar todos los datos en JSON.
 
-Listed in the README as later ideas, so outside the MVP: importing/validating Pokémon TCG Live lists, deck versions, per-game detail for Bo3, test hands, cross-device sync, meta data.
+El README los menciona como ideas para más adelante, así que quedan fuera del MVP: importar y validar listas de Pokémon TCG Live, versiones de mazos, detalle de cada juego en Bo3, manos de prueba, sincronización entre dispositivos y datos del metajuego.
 
-## Architecture
+## Arquitectura
 
-Feature-based layout:
+Estructura organizada por funcionalidades:
 
-- `src/app/`: composition only (`App.tsx`, `router/` with the tabbed layout, `providers/`).
-- `src/features/<domain>/`: `decks`, `matches` (entry and history), `stats` (reads from matches and decks), `calculator`, `backup`.
-- `src/shared/`: reusable code with no business rules (`ui/`, `hooks/`, `lib/` for storage, `utils/` for dates and percentages).
+- `src/app/`: solo composición (`App.tsx`, `router/` con el layout de pestañas, `providers/`).
+- `src/features/<dominio>/`: `decks`, `matches` (registro e historial), `stats` (lee de partidas y mazos), `calculator`, `backup`.
+- `src/shared/`: código reutilizable sin reglas de negocio (`ui/`, `hooks/`, `lib/` para el almacenamiento, `utils/` para fechas y porcentajes).
 
-Inside a feature, create only the folders it needs: `components/` (UI used by several screens), `hooks/`, `screens/<Name>/index.tsx` (with its own `components/`), `store/` (Zustand + persist), `utils/` (with tests), `types.ts`, and `index.ts` as the public API.
+Dentro de cada funcionalidad, crea solo las carpetas que necesite: `components/` (UI usada por varias pantallas), `hooks/`, `screens/<Nombre>/index.tsx` (con su propio `components/`), `store/` (Zustand + persist), `utils/` (con tests), `types.ts` e `index.ts` como API pública.
 
-Dependency rules (Oxlint is not configured to enforce them):
+Reglas de dependencias (Oxlint no está configurado para hacerlas cumplir):
 
-- `app` may import from `features` and `shared`.
-- A feature imports another feature only through its `index.ts`, with no cycles.
-- `shared` never imports from `features` or `app`.
-- `utils/` holds pure functions only: no React, no storage access.
+- `app` puede importar de `features` y de `shared`.
+- Una funcionalidad importa otra solo a través de su `index.ts`, sin ciclos.
+- `shared` nunca importa de `features` ni de `app`.
+- `utils/` contiene solo funciones puras: sin React y sin acceso al almacenamiento.
