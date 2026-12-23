@@ -29,8 +29,24 @@ describe('searchCards', () => {
     expect(names(cards, 'POKÉ')).toEqual(['Poké Ball'])
   })
 
-  it('busca en cualquier parte del nombre, en el orden del catálogo', () => {
+  it('busca en cualquier parte del nombre', () => {
     expect(names(cards, ' ball ')).toEqual(['Poké Ball', 'Ultra Ball'])
+  })
+
+  it('pone primero los nombres que empiezan por lo escrito y ordena cada grupo por nombre', () => {
+    const unsorted = [
+      card('Superior Energy Retrieval'),
+      card('Energy Switch'),
+      card('Basic Grass Energy'),
+      card('Energy Search'),
+    ]
+
+    expect(names(unsorted, 'energy')).toEqual([
+      'Energy Search',
+      'Energy Switch',
+      'Basic Grass Energy',
+      'Superior Energy Retrieval',
+    ])
   })
 
   it('acepta el apóstrofo tipográfico', () => {

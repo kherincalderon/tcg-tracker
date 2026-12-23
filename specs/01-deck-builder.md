@@ -136,6 +136,7 @@ Así un deck guardado se muestra aunque el catálogo no exista o la carta haya r
 - **Sí:** catálogo y deck builder dentro de `features/decks`. Nadie más usa las cartas.
 - **No:** explorador de cartas independiente. Las cartas solo se ven dentro de un deck.
 - **Sí:** búsqueda solo por nombre por ahora.
+- **Sí:** en los resultados van primero los nombres que empiezan por lo escrito y después el resto, cada grupo en orden alfabético.
 - **Sí:** botón "Guardar" en vez de guardado automático.
 - **Sí:** cachear solo las miniaturas vistas en un deck, con una regla del service worker.
 - **No:** sincronizar la caché con código propio. Añade piezas para un beneficio pequeño; una carta añadida y descartada puede quedar en caché.
