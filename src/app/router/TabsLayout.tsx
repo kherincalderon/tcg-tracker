@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useMatches } from 'react-router'
 
 const tabs = [
   { to: '/partidas', label: 'Partidas' },
@@ -9,8 +9,13 @@ const tabs = [
 ]
 
 export const TabsLayout = () => {
+  // Las rutas con `handle.isWide` usan más ancho en pantallas grandes.
+  const isWide = useMatches().some(
+    (match) => (match.handle as { isWide?: boolean } | undefined)?.isWide,
+  )
+
   return (
-    <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div className={`mx-auto flex min-h-dvh max-w-xl flex-col ${isWide ? 'lg:max-w-6xl' : ''}`}>
       <main className="flex-1 p-4">
         <Outlet />
       </main>

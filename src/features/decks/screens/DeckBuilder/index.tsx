@@ -10,6 +10,16 @@ import { addCopy, removeCopy, sameEntries } from '../../utils/deck'
 import { CardSearch } from './components/CardSearch'
 import { DeckView } from './components/DeckView'
 
+const VIEWS = [
+  { id: 'deck', label: 'Deck' },
+  { id: 'search', label: 'Buscar' },
+] as const
+
+type View = (typeof VIEWS)[number]['id']
+
+/** Por debajo de 1024 px solo se ve la vista elegida; desde ahí, las dos en columnas. */
+const paneClass = (isActive: boolean) => (isActive ? undefined : 'hidden lg:block')
+
 const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
   const navigate = useNavigate()
   const createDeck = useDecksStore((state) => state.createDeck)
@@ -18,6 +28,7 @@ const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
   const [name, setName] = useState(deck?.name ?? '')
   const [entries, setEntries] = useState(deck?.entries ?? [])
   const [createdId, setCreatedId] = useState<string | null>(null)
+  const [view, setView] = useState<View>('deck')
 
   const trimmedName = name.trim()
   const hasChanges = deck
@@ -71,8 +82,27 @@ const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
           Guardar
         </button>
       </form>
-      <DeckView entries={entries} onAdd={add} onRemove={remove} />
-      <CardSearch onAdd={add} />
+      <fieldset aria-label="Vista" className="mt-4 flex gap-2 lg:hidden">
+        {VIEWS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+            className="flex-1 rounded border border-current/40 py-2 aria-pressed:border-current aria-pressed:font-bold aria-pressed:underline"
+          >
+            {label}
+          </button>
+        ))}
+      </fieldset>
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+        <div className={paneClass(view === 'deck')}>
+          <DeckView entries={entries} onAdd={add} onRemove={remove} />
+        </div>
+        <div className={paneClass(view === 'search')}>
+          <CardSearch onAdd={add} />
+        </div>
+      </div>
     </section>
   )
 }

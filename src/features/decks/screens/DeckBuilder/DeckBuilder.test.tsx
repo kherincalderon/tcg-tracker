@@ -328,3 +328,21 @@ describe('DeckBuilder: cartas', () => {
     expect(useCatalogStore.getState().catalog).toEqual(catalog)
   })
 })
+
+describe('DeckBuilder: vistas', () => {
+  it('alterna entre Deck y Buscar sin perder lo escrito', async () => {
+    const user = userEvent.setup()
+    renderAt('/decks/nuevo')
+
+    expect(button('Deck')).toHaveAttribute('aria-pressed', 'true')
+    expect(button('Buscar')).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(button('Buscar'))
+    await user.type(search(), 'ball')
+    await user.click(button('Deck'))
+    await user.click(button('Buscar'))
+
+    expect(button('Buscar')).toHaveAttribute('aria-pressed', 'true')
+    expect(search()).toHaveValue('ball')
+  })
+})
