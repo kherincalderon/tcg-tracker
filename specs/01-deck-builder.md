@@ -1,6 +1,6 @@
 # SPEC 01 — Deck builder
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** ninguna
 > **Fecha:** 2026-12-23
 > **Objetivo:** Crear, editar y borrar decks en un deck builder visual que busca por nombre entre las cartas de Standard en inglés.
