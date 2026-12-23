@@ -33,8 +33,9 @@ Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes.
 src/
 ├── app/                    # Composición: une los features
 │   ├── App.tsx
+│   ├── components/         # UI global, como el aviso de actualización
 │   ├── router/             # Rutas y layout con tabs
-│   └── providers/
+│   └── providers/          # Cuando haga falta
 │
 ├── features/               # Un folder por dominio
 │   ├── decks/
@@ -55,11 +56,15 @@ src/
 │   ├── calculator/         # Probabilidades
 │   └── backup/             # Exportar e importar JSON
 │
+├── test/                   # Configuración de Vitest
+│
 └── shared/                 # Reutilizable, sin reglas de negocio
     ├── ui/
     ├── hooks/
     ├── lib/                # Storage
     └── utils/              # Fechas, porcentajes
+
+specs/                      # Una spec por funcionalidad
 ```
 
 Cada feature crea solo las carpetas que necesita.
@@ -73,12 +78,23 @@ Reglas de dependencia:
 
 ## Desarrollo
 
-Requiere Node.js y pnpm.
+Requiere Node.js 24.15 o superior (dentro de la 24), o 26 en adelante, y pnpm.
 
 ```bash
 pnpm install
 pnpm dev
 ```
+
+| Comando                         | Qué hace                      |
+| ------------------------------- | ----------------------------- |
+| `pnpm check`                    | Formato, lint, tests y build. |
+| `pnpm test` / `pnpm test:watch` | Tests con Vitest.             |
+| `pnpm lint` / `pnpm lint:fix`   | Lint con Oxlint.              |
+| `pnpm format`                   | Formato con Oxfmt.            |
+
+## Cómo se desarrolla
+
+Cada funcionalidad parte de una spec en `specs/`, que se define con `/spec` y se implementa con `/spec-impl`. El flujo completo está en `CLAUDE.md`.
 
 Para probar la PWA sin conexión, usa la versión de producción:
 

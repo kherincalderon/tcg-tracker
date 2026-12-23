@@ -11,28 +11,49 @@ Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el códig
 
 PTCG Tracker: diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG. Funciona sin conexión y guarda todo en el dispositivo, sin cuentas ni servidor. Es un proyecto de fans no oficial. `README.md` es la especificación del producto y de la arquitectura.
 
-**Estado actual:** `src/` sigue siendo la plantilla de Vite + React + TS sin modificar. El MVP, la estructura y gran parte del stack descrito abajo están planificados, no construidos.
+**Estado actual:** la base está montada (herramientas, navegación con cinco pestañas vacías y PWA). Todavía no hay lógica de negocio: cada funcionalidad del MVP se construye a partir de una spec.
+
+## Flujo de trabajo con specs
+
+Las specs viven en `specs/` y se gestionan con las skills `/spec` y `/spec-impl`.
+
+1. `/spec <descripción>` crea `specs/NN-slug.md`, en español y en estado `Borrador`.
+2. El usuario la revisa, la cambia a `Aprobado` y hace commit. Claude nunca aprueba una spec.
+3. `/spec-impl NN-slug` crea la rama `spec-NN-slug` e implementa paso a paso; `pnpm check` debe pasar en cada paso.
+4. Verificados los criterios de aceptación, pasa a `Implementado` y se fusiona.
+
+- Estados: `Borrador`, `En revisión`, `Aprobado`, `Implementado`, `Obsoleto`. Los encabezados de sección también van en español.
+- Toda funcionalidad parte de una spec aprobada; las correcciones pequeñas no la necesitan.
+- `specs/.spec-config.yml` controla si `/spec-impl` crea la rama y hace commits.
 
 ## Comandos
 
-Usa pnpm.
+Usa pnpm (Node `^24.15.0 || >=26.0.0`).
 
 ```bash
 pnpm install
 pnpm dev
-pnpm build      # tsc -b (comprobación de tipos) y después vite build
-pnpm lint       # oxlint
-pnpm preview    # sirve el build de producción; úsalo para probar el comportamiento offline/PWA
+pnpm check        # format:check, lint, test y build; debe pasar antes de dar algo por terminado
+pnpm test         # Vitest, una pasada
+pnpm test:watch
+pnpm exec vitest run src/app/router   # un archivo o carpeta concretos
+pnpm lint         # Oxlint (lint:fix para corregir)
+pnpm format       # Oxfmt (format:check para comprobar)
+pnpm build        # tsc -b (comprobación de tipos) y después vite build
+pnpm preview      # sirve el build de producción; úsalo para probar el comportamiento offline/PWA
 ```
-
-Todavía no hay ejecutor de tests ni script `test`. El previsto es Vitest.
 
 ## Stack
 
-- Instalado: Vite, React 19, TypeScript, React Compiler (mediante Babel en `vite.config.ts`), Oxlint.
-- Previsto, aún sin instalar: Tailwind CSS, React Router, Zustand con `persist` (localStorage), vite-plugin-pwa, Vitest y Cloudflare Pages para el alojamiento.
+- Vite, React 19, TypeScript y React Compiler (mediante Babel en `vite.config.ts`).
+- Tailwind CSS 4, React Router 8 y vite-plugin-pwa (el usuario decide cuándo actualizar).
+- Zustand con `persist` (localStorage): instalado, todavía sin stores.
+- Vitest con jsdom y Testing Library; Oxlint con reglas de tipos y Oxfmt.
+- Previsto: Cloudflare Pages para el alojamiento.
 
-TypeScript tiene activados `verbatimModuleSyntax` (usa `import type` para las importaciones que son solo de tipos) y `erasableSyntaxOnly` (sin enums, namespaces ni propiedades declaradas en los parámetros del constructor).
+TypeScript tiene activados `verbatimModuleSyntax` (usa `import type` para las importaciones que son solo de tipos), `erasableSyntaxOnly` (sin enums, namespaces ni propiedades declaradas en los parámetros del constructor) y `noUncheckedIndexedAccess`.
+
+Los tests van junto al código (`*.test.ts(x)`). Vitest no usa globals: importa `describe`, `it` y `expect` desde `vitest`.
 
 ## Alcance del MVP
 
@@ -48,15 +69,19 @@ El README los menciona como ideas para más adelante, así que quedan fuera del 
 
 Estructura organizada por funcionalidades:
 
-- `src/app/`: solo composición (`App.tsx`, `router/` con el layout de pestañas, `providers/`).
+- `src/app/`: solo composición (`App.tsx`, `components/`, `router/` con el layout de pestañas y `providers/` cuando haga falta).
 - `src/features/<dominio>/`: `decks`, `matches` (registro e historial), `stats` (lee de partidas y mazos), `calculator`, `backup`.
 - `src/shared/`: código reutilizable sin reglas de negocio (`ui/`, `hooks/`, `lib/` para el almacenamiento, `utils/` para fechas y porcentajes).
 
 Dentro de cada funcionalidad, crea solo las carpetas que necesite: `components/` (UI usada por varias pantallas), `hooks/`, `screens/<Nombre>/index.tsx` (con su propio `components/`), `store/` (Zustand + persist), `utils/` (con tests), `types.ts` e `index.ts` como API pública.
 
-Reglas de dependencias (Oxlint no está configurado para hacerlas cumplir):
+Alias: `@/` apunta a `src/`. Usa rutas relativas dentro de una funcionalidad y `@/` para salir de ella.
+
+Reglas de dependencias (las vigila Oxlint, en `.oxlintrc.json`):
 
 - `app` puede importar de `features` y de `shared`.
 - Una funcionalidad importa otra solo a través de su `index.ts`, sin ciclos.
 - `shared` nunca importa de `features` ni de `app`.
 - `utils/` contiene solo funciones puras: sin React y sin acceso al almacenamiento.
+
+Al crear una funcionalidad nueva, añade su nombre a las expresiones de `no-restricted-imports` en `.oxlintrc.json`. Cada `override` sustituye la regla completa, así que un cambio común hay que repetirlo en cada bloque.

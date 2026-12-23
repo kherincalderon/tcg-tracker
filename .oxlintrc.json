@@ -1,8 +1,161 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": ["dist"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/consistent-type-imports": "error",
+    "import/no-cycle": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^@/features/[^/]+/.",
+            "message": "Importa otra funcionalidad solo por su index.ts (@/features/<dominio>)."
+          },
+          {
+            "regex": "^(\\.\\./)+features/[^/]+/.",
+            "message": "Importa otra funcionalidad solo por su index.ts."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/.",
+                "message": "Importa otra funcionalidad solo por su index.ts (@/features/<dominio>)."
+              },
+              {
+                "regex": "^@/app(/|$)",
+                "message": "features no puede importar de app."
+              },
+              {
+                "regex": "^(\\.\\./)+(decks|matches|stats|calculator|backup|features|app|shared)(/|$)",
+                "message": "Para salir de la funcionalidad usa el alias @/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(features|app)(/|$)",
+                "message": "shared no puede importar de features ni de app."
+              },
+              {
+                "regex": "^(\\.\\./)+(features|app)(/|$)",
+                "message": "shared no puede importar de features ni de app."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/*/utils/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/.",
+                "message": "Importa otra funcionalidad solo por su index.ts (@/features/<dominio>)."
+              },
+              {
+                "regex": "^@/app(/|$)",
+                "message": "features no puede importar de app."
+              },
+              {
+                "regex": "^(\\.\\./)+(decks|matches|stats|calculator|backup|features|app|shared)(/|$)",
+                "message": "Para salir de la funcionalidad usa el alias @/."
+              },
+              {
+                "regex": "^(react|react-dom|react-router|zustand)(/|$)",
+                "message": "utils/ solo contiene funciones puras, sin React ni estado."
+              },
+              {
+                "regex": "^(\\.\\./)+(store|hooks|components|screens)(/|$)",
+                "message": "utils/ solo contiene funciones puras."
+              },
+              {
+                "regex": "^@/shared/(lib|hooks|ui)(/|$)",
+                "message": "utils/ no accede al almacenamiento ni a React."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": ["error", "localStorage", "sessionStorage", "indexedDB", "window"]
+      }
+    },
+    {
+      "files": ["src/shared/utils/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(features|app)(/|$)",
+                "message": "shared no puede importar de features ni de app."
+              },
+              {
+                "regex": "^(\\.\\./)+(features|app)(/|$)",
+                "message": "shared no puede importar de features ni de app."
+              },
+              {
+                "regex": "^(react|react-dom|react-router|zustand)(/|$)",
+                "message": "utils/ solo contiene funciones puras, sin React ni estado."
+              },
+              {
+                "regex": "^(\\.\\./)+(store|hooks|components|screens)(/|$)",
+                "message": "utils/ solo contiene funciones puras."
+              },
+              {
+                "regex": "^@/shared/(lib|hooks|ui)(/|$)",
+                "message": "utils/ no accede al almacenamiento ni a React."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": ["error", "localStorage", "sessionStorage", "indexedDB", "window"]
+      }
+    },
+    {
+      "files": ["**/*.test.{ts,tsx}"],
+      "plugins": ["vitest"],
+      "rules": {}
+    }
+  ]
 }

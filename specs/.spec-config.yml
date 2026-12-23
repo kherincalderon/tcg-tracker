@@ -1,0 +1,11 @@
+# Configuración del flujo de specs
+#
+# AutoCreateBranch: controla si /spec-impl crea la rama de git automáticamente.
+#   true  (por defecto) → crea la rama spec-NN-slug y cambia a ella sin preguntar
+#   false               → pide confirmación antes de crear la rama
+AutoCreateBranch: true
+
+# AutoCommitSteps: controla si /spec-impl hace commit de cada paso terminado.
+#   false (por defecto) → nunca hace commits; los decides tú
+#   true                → hace commit de cada paso como spec-NN-step-MM
+AutoCommitSteps: false
