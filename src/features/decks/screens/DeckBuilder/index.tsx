@@ -5,7 +5,10 @@ import { EmptyScreen } from '@/shared/ui/EmptyScreen'
 
 import { useUnsavedChangesWarning } from '../../hooks/useUnsavedChangesWarning'
 import { useDecksStore } from '../../store/decks'
-import type { Deck } from '../../types'
+import type { Card, Deck } from '../../types'
+import { addCopy, removeCopy, sameEntries } from '../../utils/deck'
+import { CardSearch } from './components/CardSearch'
+import { DeckView } from './components/DeckView'
 
 const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
   const navigate = useNavigate()
@@ -13,12 +16,12 @@ const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
   const updateDeck = useDecksStore((state) => state.updateDeck)
 
   const [name, setName] = useState(deck?.name ?? '')
-  const [entries] = useState(deck?.entries ?? [])
+  const [entries, setEntries] = useState(deck?.entries ?? [])
   const [createdId, setCreatedId] = useState<string | null>(null)
 
   const trimmedName = name.trim()
   const hasChanges = deck
-    ? trimmedName !== deck.name || entries !== deck.entries
+    ? trimmedName !== deck.name || !sameEntries(entries, deck.entries)
     : createdId === null && (trimmedName !== '' || entries.length > 0)
 
   useUnsavedChangesWarning(hasChanges)
@@ -27,6 +30,9 @@ const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
   useEffect(() => {
     if (createdId) void navigate(`/decks/${createdId}`, { replace: true })
   }, [createdId, navigate])
+
+  const add = (card: Card) => setEntries((current) => addCopy(current, card))
+  const remove = (cardId: string) => setEntries((current) => removeCopy(current, cardId))
 
   const save = (event: SubmitEvent) => {
     event.preventDefault()
@@ -65,6 +71,8 @@ const DeckForm = ({ deck }: { deck: Deck | undefined }) => {
           Guardar
         </button>
       </form>
+      <DeckView entries={entries} onAdd={add} onRemove={remove} />
+      <CardSearch onAdd={add} />
     </section>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Card, DeckEntry } from '../types'
-import { addCopy, countCards, groupByCategory, removeCopy } from './deck'
+import { addCopy, countCards, groupByCategory, removeCopy, sameEntries } from './deck'
 
 function card(id: string, category: Card['category'] = 'Pokemon'): Card {
   return {
@@ -81,6 +81,24 @@ describe('countCards', () => {
         { card: card('b'), count: 2 },
       ]),
     ).toBe(6)
+  })
+})
+
+describe('sameEntries', () => {
+  const entries: DeckEntry[] = [
+    { card: card('a'), count: 2 },
+    { card: card('b'), count: 1 },
+  ]
+
+  it('es cierto con las mismas cartas y copias, en cualquier orden', () => {
+    expect(sameEntries(entries, [...entries].reverse())).toBe(true)
+    expect(sameEntries([], [])).toBe(true)
+  })
+
+  it('es falso si cambian las copias o las cartas', () => {
+    expect(sameEntries(entries, addCopy(entries, card('a')))).toBe(false)
+    expect(sameEntries(entries, addCopy(entries, card('c')))).toBe(false)
+    expect(sameEntries(entries, removeCopy(entries, 'b'))).toBe(false)
   })
 })
 

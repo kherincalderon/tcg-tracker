@@ -30,6 +30,13 @@ export function countCards(entries: DeckEntry[]): number {
   return entries.reduce((total, entry) => total + entry.count, 0)
 }
 
+/** Indica si dos listas tienen las mismas cartas y copias, sin importar el orden. */
+export function sameEntries(a: DeckEntry[], b: DeckEntry[]): boolean {
+  const counts = new Map(a.map((entry) => [entry.card.id, entry.count]))
+
+  return a.length === b.length && b.every((entry) => counts.get(entry.card.id) === entry.count)
+}
+
 /** Devuelve siempre los tres grupos, en orden fijo, aunque alguno esté vacío. */
 export function groupByCategory(entries: DeckEntry[]): CategoryGroup[] {
   return CATEGORIES.map((category) => {
