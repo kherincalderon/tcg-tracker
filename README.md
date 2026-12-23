@@ -1,35 +1,105 @@
-# React + TypeScript + Vite
+# PTCG Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Diario de partidas y calculadora de probabilidades para jugadores de Pokémon TCG.
 
-Currently, two official plugins are available:
+Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes. Funciona sin conexión y guarda los datos en tu dispositivo: no necesita cuenta ni servidor.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Estado: MVP en desarrollo.
 
-## React Compiler
+## Funcionalidades del MVP
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Decks:** guarda el nombre y la lista en texto.
+- **Partidas:** registra tu deck, el deck rival, quién empezó, el resultado y una nota. El torneo y la ronda son opcionales.
+- **Historial:** consulta, edita, borra y filtra partidas por deck.
+- **Estadísticas:** win rate general y por matchup, siempre con el número de partidas.
+- **Calculadora:** probabilidad de mulligan, de abrir con una carta y de tener al menos una copia premiada.
+- **Respaldo:** exporta e importa tus datos en JSON.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Stack
 
-## Expanding the Oxlint configuration
+- Vite, React y TypeScript
+- React Compiler
+- Tailwind CSS
+- React Router
+- Zustand con `persist` (localStorage)
+- vite-plugin-pwa
+- Vitest
+- Oxlint
+- Cloudflare Pages
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Estructura
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── app/                    # Composición: une los features
+│   ├── App.tsx
+│   ├── router/             # Rutas y layout con tabs
+│   └── providers/
+│
+├── features/               # Un folder por dominio
+│   ├── decks/
+│   ├── matches/            # Registro e historial
+│   │   ├── components/     # UI usada por varias pantallas
+│   │   ├── hooks/          # Lógica con React
+│   │   ├── screens/
+│   │   │   ├── MatchList/
+│   │   │   │   ├── index.tsx
+│   │   │   │   └── components/
+│   │   │   └── MatchForm/
+│   │   │       └── index.tsx
+│   │   ├── store/          # Zustand + persist
+│   │   ├── utils/          # Funciones puras y sus tests
+│   │   ├── types.ts
+│   │   └── index.ts        # API pública
+│   ├── stats/              # Lee de matches y decks
+│   ├── calculator/         # Probabilidades
+│   └── backup/             # Exportar e importar JSON
+│
+└── shared/                 # Reutilizable, sin reglas de negocio
+    ├── ui/
+    ├── hooks/
+    ├── lib/                # Storage
+    └── utils/              # Fechas, porcentajes
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Cada feature crea solo las carpetas que necesita.
+
+Reglas de dependencia:
+
+- `app` puede importar de `features` y `shared`.
+- Un feature importa de otro solo por su `index.ts`, sin ciclos.
+- `shared` no importa de `features` ni de `app`.
+- `utils/` contiene funciones puras, sin React ni acceso al storage.
+
+## Desarrollo
+
+Requiere Node.js y pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Para probar la PWA sin conexión, usa la versión de producción:
+
+```bash
+pnpm build
+pnpm preview
+```
+
+## Tus datos
+
+Todo se guarda en el navegador. Si borras sus datos o cambias de dispositivo, pierdes la información, así que exporta un respaldo con frecuencia.
+
+## Ideas para después
+
+- Importar y validar listas de Pokémon TCG Live
+- Versiones de decks
+- Detalle por juego en partidas Bo3
+- Manos de prueba
+- Sincronización entre dispositivos
+- Datos del meta
+
+## Aviso
+
+Proyecto de fans, no oficial. No está afiliado, respaldado ni patrocinado por Nintendo, Creatures Inc., GAME FREAK ni The Pokémon Company.
