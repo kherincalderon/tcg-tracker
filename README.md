@@ -12,7 +12,7 @@ Registra tus partidas entre rondas y descubre contra qué decks ganas o pierdes.
 - **Partidas:** registra tu deck, el deck rival, quién empezó, el resultado y una nota. El torneo y la ronda son opcionales.
 - **Historial:** consulta, edita, borra y filtra partidas por deck.
 - **Estadísticas:** win rate general y por matchup, siempre con el número de partidas.
-- **Calculadora:** probabilidad de mulligan, de abrir con una carta y de tener al menos una copia premiada.
+- **Calculadora:** probabilidad de mulligan, de abrir con una carta y de tener al menos una copia en los prize cards.
 - **Respaldo:** exporta e importa tus datos en JSON.
 
 ## Stack
@@ -112,7 +112,7 @@ Todo se guarda en el navegador. Si borras sus datos o cambias de dispositivo, pi
 - Importar y validar listas de Pokémon TCG Live
 - Versiones de decks
 - Detalle por juego en partidas Bo3
-- Manos de prueba
+- Test hands
 - Sincronización entre dispositivos
 - Datos del meta
 

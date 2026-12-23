@@ -14,7 +14,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, loader: () => redirect('/partidas') },
       { path: 'partidas', Component: MatchList },
-      { path: 'mazos', Component: DeckList },
+      { path: 'decks', Component: DeckList },
       { path: 'estadisticas', Component: StatsOverview },
       { path: 'calculadora', Component: Calculator },
       { path: 'respaldo', Component: Backup },

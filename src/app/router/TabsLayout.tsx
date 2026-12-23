@@ -2,7 +2,7 @@ import { NavLink, Outlet } from 'react-router'
 
 const tabs = [
   { to: '/partidas', label: 'Partidas' },
-  { to: '/mazos', label: 'Mazos' },
+  { to: '/decks', label: 'Decks' },
   { to: '/estadisticas', label: 'Estadísticas' },
   { to: '/calculadora', label: 'Calculadora' },
   { to: '/respaldo', label: 'Respaldo' },

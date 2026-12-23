@@ -22,7 +22,7 @@ describe('rutas', () => {
     const user = userEvent.setup()
     renderAt('/partidas')
 
-    for (const name of ['Mazos', 'Estadísticas', 'Calculadora', 'Respaldo', 'Partidas']) {
+    for (const name of ['Decks', 'Estadísticas', 'Calculadora', 'Respaldo', 'Partidas']) {
       await user.click(screen.getByRole('link', { name }))
 
       expect(await heading(name)).toBeInTheDocument()

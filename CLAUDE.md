@@ -6,6 +6,7 @@ Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el códig
 
 - Responde siempre en español.
 - Escribe siempre en español toda la documentación (README, archivos Markdown, guías y comentarios de documentación).
+- Los términos del juego que se usan igual en todo el mundo van en inglés, también en la interfaz y en las rutas: deck, deck builder, matchup, win rate, mulligan, prize cards, meta, test hand, Standard, Trainer, Energy, Supporter, Item, etc. El resto del texto va en español.
 
 ## Proyecto
 
@@ -57,20 +58,20 @@ Los tests van junto al código (`*.test.ts(x)`). Vitest no usa globals: importa 
 
 ## Alcance del MVP
 
-- **Mazos:** nombre y lista de cartas en texto plano.
-- **Partidas:** mazo propio, mazo rival, quién empezó, resultado y una nota; el torneo y la ronda son opcionales. El historial se puede editar, borrar y filtrar por mazo.
-- **Estadísticas:** porcentaje de victorias global y por enfrentamiento, siempre acompañado del número de partidas.
-- **Calculadora:** probabilidad de mulligan, de empezar con una carta concreta y de tener al menos una copia en los premios.
+- **Decks:** nombre y lista de cartas en texto plano.
+- **Partidas:** deck propio, deck rival, quién empezó, resultado y una nota; el torneo y la ronda son opcionales. El historial se puede editar, borrar y filtrar por deck.
+- **Estadísticas:** win rate global y por matchup, siempre acompañado del número de partidas.
+- **Calculadora:** probabilidad de mulligan, de empezar con una carta concreta y de tener al menos una copia en los prize cards.
 - **Copia de seguridad:** exportar e importar todos los datos en JSON.
 
-El README los menciona como ideas para más adelante, así que quedan fuera del MVP: importar y validar listas de Pokémon TCG Live, versiones de mazos, detalle de cada juego en Bo3, manos de prueba, sincronización entre dispositivos y datos del metajuego.
+El README los menciona como ideas para más adelante, así que quedan fuera del MVP: importar y validar listas de Pokémon TCG Live, versiones de decks, detalle de cada juego en Bo3, test hands, sincronización entre dispositivos y datos del meta.
 
 ## Arquitectura
 
 Estructura organizada por funcionalidades:
 
 - `src/app/`: solo composición (`App.tsx`, `components/`, `router/` con el layout de pestañas y `providers/` cuando haga falta).
-- `src/features/<dominio>/`: `decks`, `matches` (registro e historial), `stats` (lee de partidas y mazos), `calculator`, `backup`.
+- `src/features/<dominio>/`: `decks`, `matches` (registro e historial), `stats` (lee de partidas y decks), `calculator`, `backup`.
 - `src/shared/`: código reutilizable sin reglas de negocio (`ui/`, `hooks/`, `lib/` para el almacenamiento, `utils/` para fechas y porcentajes).
 
 Dentro de cada funcionalidad, crea solo las carpetas que necesite: `components/` (UI usada por varias pantallas), `hooks/`, `screens/<Nombre>/index.tsx` (con su propio `components/`), `store/` (Zustand + persist), `utils/` (con tests), `types.ts` e `index.ts` como API pública.
