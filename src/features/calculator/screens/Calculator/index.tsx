@@ -1,6 +1,6 @@
 import { EmptyScreen } from '@/shared/ui/EmptyScreen'
 
-export function Calculator() {
+export const Calculator = () => {
   return (
     <EmptyScreen
       title="Calculadora"

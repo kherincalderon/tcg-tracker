@@ -54,6 +54,8 @@ pnpm preview      # sirve el build de producción; úsalo para probar el comport
 
 TypeScript tiene activados `verbatimModuleSyntax` (usa `import type` para las importaciones que son solo de tipos), `erasableSyntaxOnly` (sin enums, namespaces ni propiedades declaradas en los parámetros del constructor) y `noUncheckedIndexedAccess`.
 
+Los componentes de React se escriben como arrow functions (`export const DeckList = () => { ... }`), no con `function`; lo vigila Oxlint.
+
 Los tests van junto al código (`*.test.ts(x)`). Vitest no usa globals: importa `describe`, `it` y `expect` desde `vitest`.
 
 ## Alcance del MVP

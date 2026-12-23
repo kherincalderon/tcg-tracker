@@ -8,7 +8,7 @@ const tabs = [
   { to: '/respaldo', label: 'Respaldo' },
 ]
 
-export function TabsLayout() {
+export const TabsLayout = () => {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <main className="flex-1 p-4">
