@@ -7,15 +7,11 @@ Vista a grandes rasgos de lo que falta para terminar el MVP de PTCG Tracker. El 
 ## Ya está hecho
 
 - [x] Base del proyecto: herramientas, navegación por pestañas y PWA.
-- [x] Decks: deck builder, catálogo Standard y miniaturas sin conexión ([spec 01](specs/01-deck-builder.md)).
+- [x] Decks: deck builder, catálogo Standard y miniaturas sin conexión ([spec 01](specs/01-deck-builder.md), fusionada en `main` con el PR #1).
 
 ## Pendiente
 
 Las secciones están en el orden recomendado. Los números de spec son provisionales.
-
-### 0. Cerrar la spec 01
-
-- [ ] Fusionar `spec-01-deck-builder` en `main`.
 
 ### 1. Partidas (spec 02)
 
